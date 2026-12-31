@@ -2907,7 +2907,7 @@ public class EmojiView extends FrameLayout implements
 
         setBlurredBackgroundDrawableFactory(blurredBackgroundDrawableFactory);
 
-        glassEngine.setRoot(this);
+        glassEngine.setRoot(this); if (glassDesign && bottomTabContainerBackground != null) { bottomTabContainerBackground.setBackground(blurredBackgroundDrawableFactory.create(bottomTabContainerBackground).setRadius(dp(24))); bottomTabContainer.setPadding(dp(12), 0, dp(12), dp(6)); }
         glassEngine.setGlassInvalidationListener(this::invalidateBlurCaptures);
     }
 
@@ -5687,7 +5687,7 @@ public class EmojiView extends FrameLayout implements
     private void updateColorsInternal() {
         if (!shouldDrawBackground) {
             setBackground(null);
-            bottomTabContainerBackground.setBackground(null);
+            if (!glassDesign) bottomTabContainerBackground.setBackground(null);
         } else if (AndroidUtilities.isInMultiwindow || forseMultiwindowLayout) {
             Drawable background = getBackground();
             final int bgColor = getThemedColor(Theme.key_chat_emojiPanelBackground);
@@ -5699,7 +5699,7 @@ public class EmojiView extends FrameLayout implements
         } else {
             setBackgroundColor(getThemedColor(Theme.key_chat_emojiPanelBackground));
             if (needEmojiSearch) {
-                bottomTabContainerBackground.setBackgroundColor(getThemedColor(Theme.key_chat_emojiPanelBackground));
+                if (!glassDesign) if (!glassDesign) bottomTabContainerBackground.setBackgroundColor(getThemedColor(Theme.key_chat_emojiPanelBackground));
             }
         }
         if (emojiTabs != null) {
@@ -5860,7 +5860,7 @@ public class EmojiView extends FrameLayout implements
                 setBackgroundResource(R.drawable.smiles_popup);
                 getBackground().setColorFilter(new PorterDuffColorFilter(getThemedColor(Theme.key_chat_emojiPanelBackground), PorterDuff.Mode.MULTIPLY));
                 if (needEmojiSearch && shouldDrawBackground) {
-                    bottomTabContainerBackground.setBackgroundColor(getThemedColor(Theme.key_chat_emojiPanelBackground));
+                    if (!glassDesign) bottomTabContainerBackground.setBackgroundColor(getThemedColor(Theme.key_chat_emojiPanelBackground));
                 }
                 currentBackgroundType = 1;
             }
@@ -5874,7 +5874,7 @@ public class EmojiView extends FrameLayout implements
                 if (shouldDrawBackground) {
                     setBackgroundColor(getThemedColor(Theme.key_chat_emojiPanelBackground));
                     if (needEmojiSearch) {
-                        bottomTabContainerBackground.setBackgroundColor(getThemedColor(Theme.key_chat_emojiPanelBackground));
+                        if (!glassDesign) bottomTabContainerBackground.setBackgroundColor(getThemedColor(Theme.key_chat_emojiPanelBackground));
                     }
                 }
                 currentBackgroundType = 0;
