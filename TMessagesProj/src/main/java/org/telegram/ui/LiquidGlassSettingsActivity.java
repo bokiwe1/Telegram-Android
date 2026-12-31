@@ -59,17 +59,17 @@ public class LiquidGlassSettingsActivity extends BaseFragment {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundGray));
 
-        content.addView(header(context, "Glass Tab Bar"));
-        content.addView(new SliderCell(context, "Tab Bar Blur Intensity", "%", 0, 100,
+        content.addView(header(context, "Liquid Glass"));
+        content.addView(new SliderCell(context, "Liquid Glass Blur", "%", 0, 100,
                 MainTabsActivity::getTabBarBlurIntensity,
                 (value, stop) -> {
                     MessagesController.getGlobalMainSettings().edit()
                             .putInt(MainTabsActivity.PREF_TAB_BAR_BLUR_INTENSITY, value).apply();
                     GlassEngine.getCurrentGlassSettings(); if (getParentActivity() != null) { getParentActivity().getWindow().getDecorView().invalidate(); } // GlassGram update(): redraw glass live while sliding
                 }));
-        TextCell searchToggle = new TextCell(context);
+        content.addView(header(context, "Tab Bar")); TextCell searchToggle = new TextCell(context); searchToggle.heightDp = 56;
         searchToggle.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
-        searchToggle.setTextAndCheck("Search Button", MainTabsActivity.isTabBarSearchCircleShown(), false);
+        searchToggle.setTextAndCheck("Search Button (bottom-right circle)", MainTabsActivity.isTabBarSearchCircleShown(), false);
         searchToggle.setOnClickListener(v -> {
             boolean shown = !MainTabsActivity.isTabBarSearchCircleShown();
             MessagesController.getGlobalMainSettings().edit()
@@ -77,8 +77,8 @@ public class LiquidGlassSettingsActivity extends BaseFragment {
             searchToggle.setChecked(shown);
         });
         content.addView(searchToggle, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-        content.addView(info(context, "Blur intensity of the floating glass tab bar capsule, and whether the separate search circle is shown next to it."));
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(56)));
+        content.addView(info(context, "One blur for every glass surface: bottom tab capsule, header droplets, search, chat input and glass menus. 50% is the stock radius. Turn the search circle off to widen the capsule."));
 
         content.addView(header(context, "Chat"));
         content.addView(new SliderCell(context, "Bubble Radius", " dp", 0, 24,
