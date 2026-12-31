@@ -260,7 +260,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
 
     private boolean focusable;
 
-    private boolean verticalButtons;
+    private boolean verticalButtons = true; // iOS stacked alert buttons
     private boolean twoRowsButtonsWhenNeeded;
     private boolean buttonsInTwoRows;
 
@@ -1264,7 +1264,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
                 buttonsLayout.setPadding(dp(8), dp(8), dp(8), dp(8));
             }
             containerView.addView(buttonsLayout, LayoutHelper.createLinear(
-                LayoutHelper.MATCH_PARENT, buttonsInTwoRows ? 96 : 52));
+                LayoutHelper.MATCH_PARENT, verticalButtons ? LayoutHelper.WRAP_CONTENT : buttonsInTwoRows ? 96 : 52));
             if (topAnimationIsNew) {
                 buttonsLayout.setTranslationY(-dp(8));
             }
