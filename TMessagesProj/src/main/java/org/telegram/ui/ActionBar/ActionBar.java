@@ -58,7 +58,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
-import org.telegram.messenger.SharedConfig;
+import org.telegram.messenger.SharedConfig;import org.telegram.messenger.MessagesStorage;import org.telegram.messenger.UserConfig;
 import org.telegram.ui.Adapters.FiltersView;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 import org.telegram.ui.Components.BackupImageView;
@@ -2369,7 +2369,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
             //visualWidth = Math.max(visualWidth, dp(168));
         }
 
-        final int width = Math.min(getMeasuredWidth() - dp(6 + 46 + 6 + 6 + 46 + 6), visualWidth);
+        final int width = Math.min(getMeasuredWidth() - dp(6 + 80 + 6 + 6 + 46 + 6), visualWidth);
         if (animated) {
             if (animatorAvatarContainerWidth.getToFactor() != width) {
                 animatorAvatarContainerWidth.animateTo(width);
@@ -2491,7 +2491,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
 
         final boolean hasBackButton = backButtonImageView != null && backButtonImageView.getVisibility() == View.VISIBLE;
 
-        final int t = getHeight() - extraHeight - (getCurrentActionBarHeight() + s) / 2 - p;
+        final int t = getHeight() - extraHeight - (getCurrentActionBarHeight() + s) / 2 - p; final int backUnread = chatAvatarContainer != null && hasBackButton ? MessagesStorage.getInstance(UserConfig.selectedAccount).getMainUnreadCount() : 0; final String backUnreadText = backUnread > 999 ? "999+" : String.valueOf(backUnread); final Paint backUnreadPaint = new Paint(Paint.ANTI_ALIAS_FLAG); backUnreadPaint.setTextSize(dp(15)); backUnreadPaint.setTypeface(AndroidUtilities.bold()); final int backCapsuleWidth = backUnread > 0 ? Math.min(dp(104), Math.max(s + p * 2, dp(52) + (int) Math.ceil(backUnreadPaint.measureText(backUnreadText)) + p * 2)) : s + p * 2;
         final int b = t + s + p * 2;
 
         if (glassDrawable != null && !glassOnlyBack && drawGlassTitle) {
@@ -2506,7 +2506,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
                 final int menuWidthWithPadding = menuWidth + ((hasForcedMenuWidth || hasForcedMenuMinWidth) ? (menuWidth > 0 ? p : 0) : (int) (p * animatorHasMenuItems.getFloatValue()));
                 final int rightOffset = lerp(menuWidthWithPadding, Math.max(menuWidthWithPadding, p + s), chatAvatarContainer == null ? 0f : 1f - animatorAvatarContainerHasAvatar.getFloatValue());
 
-                final int leftDefault = lerp(hasBackButton ? s + p : 0, s + p, chatAvatarContainer == null? 0f : 1f - animatorAvatarContainerHasAvatar.getFloatValue());
+                final int leftDefault = lerp(hasBackButton ? backCapsuleWidth - p : 0, backCapsuleWidth - p, chatAvatarContainer == null? 0f : 1f - animatorAvatarContainerHasAvatar.getFloatValue());
                 final int rightDefault = getWidth() - rightOffset;
                 final int widthDefault = rightDefault - leftDefault;
                 final int left, right;
@@ -2533,8 +2533,8 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
             }
         }
         if (glassDrawableBack != null && hasBackButton) {
-            glassDrawableBack.setBounds(0, t, s + p * 2, b);
-            glassDrawableBack.draw(canvas);
+            glassDrawableBack.setBounds(0, t, backCapsuleWidth, b);
+            glassDrawableBack.draw(canvas); if (backUnread > 0) { backUnreadPaint.setColor(itemsColor != 0 ? itemsColor : Color.BLACK); canvas.drawText(backUnreadText, dp(40), (t + b) / 2f + dp(5), backUnreadPaint); }
         }
         if (glassDrawableMenu != null && menuWidth > 0 && !glassOnlyBack && !doNotDrawGlassMenu && !isMenuPillInOverlay()) {
             glassDrawableMenu.setBounds(getWidth() - Math.max(s, menuWidth) - p * 2, t, getWidth(), b);
