@@ -155,7 +155,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
                     editor.putBoolean("view_animations", !animations);
                     SharedConfig.setAnimationsEnabled(!animations);
                     editor.commit();
-                    ((TextCell) view).setChecked(!animations);
+                    ((TextCell) view).setChecked(!animations); } else if (item.type == SWITCH_TYPE_TAB_BAR_SEARCH) { boolean shown = MainTabsActivity.isTabBarSearchCircleShown(); MessagesController.getGlobalMainSettings().edit().putBoolean(MainTabsActivity.PREF_TAB_BAR_SEARCH_CIRCLE, !shown).apply(); ((TextCell) view).setChecked(!shown);
                 }
             }
             GlassEngine.getCurrentGlassSettings();
@@ -294,7 +294,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
         items.add(Item.asInfo(""));
 
         items.add(Item.asSwitch(LocaleController.getString(R.string.LiteSmoothTransitions), SWITCH_TYPE_SMOOTH_TRANSITIONS));
-        items.add(Item.asInfo(LocaleController.getString("LiteSmoothTransitionsInfo"))); items.add(Item.asHeader("Glass Tab Bar")); items.add(Item.asBlurSlider()); items.add(Item.asInfo("Blur intensity of the floating glass tab bar capsule."));
+        items.add(Item.asInfo(LocaleController.getString("LiteSmoothTransitionsInfo"))); items.add(Item.asHeader("Glass Tab Bar")); items.add(Item.asSwitch("Search Button", SWITCH_TYPE_TAB_BAR_SEARCH)); items.add(Item.asBlurSlider()); items.add(Item.asInfo("Blur intensity of the floating glass tab bar capsule."));
 
         adapter.setItems(oldItems, items);
     }
@@ -352,7 +352,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
     private static final int VIEW_TYPE_CHECKBOX = 4;
     private static final int VIEW_TYPE_SWITCH2 = 5; private static final int VIEW_TYPE_BLUR_SLIDER = 6;
 
-    public static final int SWITCH_TYPE_SMOOTH_TRANSITIONS = 1;
+    public static final int SWITCH_TYPE_SMOOTH_TRANSITIONS = 1; public static final int SWITCH_TYPE_TAB_BAR_SEARCH = 2;
 
     private class Adapter extends AdapterWithDiffUtils {
 
@@ -425,7 +425,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
                 if (item.type == SWITCH_TYPE_SMOOTH_TRANSITIONS) {
                     SharedPreferences preferences = MessagesController.getGlobalMainSettings();
                     boolean animations = preferences.getBoolean("view_animations", true);
-                    textCell.setTextAndCheck(item.text, animations, false);
+                    textCell.setTextAndCheck(item.text, animations, false); } else if (item.type == SWITCH_TYPE_TAB_BAR_SEARCH) { textCell.setTextAndCheck(item.text, MainTabsActivity.isTabBarSearchCircleShown(), false);
                 }
             }
         }
