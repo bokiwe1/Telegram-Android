@@ -236,9 +236,9 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
                 .setColorProvider(colorProvider)
                 .setPadding(dp(6));
         if (isForum) {
-            glassDrawable.setRadius(dp(18.33f), dp(23), dp(23), dp(18.33f));
+            glassDrawable.setRadius(dp(17.33f), dp(22), dp(22), dp(17.33f));
         } else {
-            glassDrawable.setRadius(dp(23));
+            glassDrawable.setRadius(dp(22));
         }
 
 
@@ -1625,7 +1625,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
                         if (titleTextView[i] != null) {
                             titleTextView[i].setTextSize(glassMode ? 17 : AndroidUtilities.isTablet() ? 20 : 18);
                         }
-                        subtitleTextView.setTextSize(AndroidUtilities.isTablet() ? 16 : 14);
+                        subtitleTextView.setTextSize(glassMode ? 13 : AndroidUtilities.isTablet() ? 16 : 14);
                         if (additionalSubtitleTextView != null) {
                             additionalSubtitleTextView.setTextSize(AndroidUtilities.isTablet() ? 16 : 14);
                         }
@@ -1634,7 +1634,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
                             titleTextView[i].setTextSize(glassMode ? 17 : !AndroidUtilities.isTablet() && getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE ? 18 : 20);
                         }
                         if (subtitleTextView != null && subtitleTextView.getVisibility() != GONE) {
-                            subtitleTextView.setTextSize(!AndroidUtilities.isTablet() && getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE ? 14 : 16);
+                            subtitleTextView.setTextSize(glassMode ? 13 : !AndroidUtilities.isTablet() && getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE ? 14 : 16);
                         }
                         if (additionalSubtitleTextView != null) {
                             additionalSubtitleTextView.setTextSize(!AndroidUtilities.isTablet() && getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE ? 14 : 16);
