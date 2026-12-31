@@ -26,7 +26,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityEvent;
-import android.widget.FrameLayout;
+import android.widget.FrameLayout;import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -102,14 +102,14 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
      * when it doesn't. The app starts at Chats either way ({@link #getStartPosition}).
      */
     private int positionChats() {
-        return newsTabShown ? 1 : 0;
+        return 2; /* Chats, iOS order */
     }
     private int positionNewsOrContacts() {
-        return newsTabShown ? 0 : 1;
+        return 0; /* Contacts */
     }
     /** Settings, or Calls when the user asked for that tab; with News there is no Calls tab. */
-    private static final int POSITION_CALLS_OR_SETTINGS = 2;
-    private static final int POSITION_PROFILE = 3;
+    private static final int POSITION_CALLS_OR_SETTINGS = 1; /* Calls; Settings is 3 */
+    private static final int POSITION_PROFILE = -1; /* no profile tab, like iOS */
 
     private static final int INDEX_CHATS = 0;
     private static final int INDEX_NEWS = 1;
@@ -119,15 +119,15 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     private static final int INDEX_PROFILE = 5;
 
     /** The tabs left to right: News before Chats, Contacts after it (only one of the two is shown). */
-    private static final int[] TABS_ORDER = {INDEX_NEWS, INDEX_CHATS, INDEX_CONTACTS, INDEX_SETTINGS, INDEX_CALLS, INDEX_PROFILE};
+    private static final int[] TABS_ORDER = {INDEX_CONTACTS, INDEX_CALLS, INDEX_CHATS, INDEX_SETTINGS, INDEX_NEWS, INDEX_PROFILE};
 
     private int indexToPosition(int index) {
         switch (index) {
             case INDEX_CHATS: return positionChats();
             case INDEX_NEWS:
             case INDEX_CONTACTS: return positionNewsOrContacts();
-            case INDEX_SETTINGS:
-            case INDEX_CALLS: return POSITION_CALLS_OR_SETTINGS;
+            case INDEX_SETTINGS: return 3; case INDEX_CALLS:
+            return POSITION_CALLS_OR_SETTINGS;
             default: return POSITION_PROFILE;
         }
     }
@@ -150,7 +150,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     private IUpdateLayout updateLayout;
 
     private UpdateLayoutWrapper updateLayoutWrapper;
-    private FrameLayout tabsViewWrapper;
+    private FrameLayout tabsViewWrapper; private FrameLayout tabBarRow; private ImageView searchButton; private BlurredBackgroundDrawable searchButtonBackground; private int appliedTabBarBlurIntensity = -1; public static final String PREF_TAB_BAR_BLUR_INTENSITY = "tab_bar_blur_intensity"; public static int getTabBarBlurIntensity() { int v = MessagesController.getGlobalMainSettings().getInt(PREF_TAB_BAR_BLUR_INTENSITY, 50); return Math.max(0, Math.min(100, v)); } private void applyTabBarBlur() { int intensity = getTabBarBlurIntensity(); if (intensity == appliedTabBarBlurIntensity || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) { return; } appliedTabBarBlurIntensity = intensity; float radius = dp(intensity * 0.2f); if (iBlur3SourceTabGlass != null) { iBlur3SourceTabGlass.setBlur(radius); } if (iBlur3SourceTabFrosted != null) { iBlur3SourceTabFrosted.setBlur(radius); } }
     private MainTabsLayout tabsView;
     private BlurredBackgroundDrawable tabsViewBackground;
     private View fadeView;
@@ -169,7 +169,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
         // the pages are made by these two, and checkOptionalTabs() keeps them, the tabs and the pages together
         newsTabShown = getMessagesController().newsFeedAllowed();
-        callsTabShown = getMessagesController().callsTabShown();
+        callsTabShown = true; newsTabShown = false; /* iOS tabs are fixed */
 
         Bulletin.Delegate delegate = new Bulletin.Delegate() {
             @Override
@@ -190,7 +190,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             @Override
             public void renderNodeCalculateHash(IBlur3Hash hash) {
                 hash.add(getThemedColor(Theme.key_windowBackgroundWhite));
-                hash.add(SharedConfig.chatBlurEnabled());
+                hash.add(SharedConfig.chatBlurEnabled()); hash.add(getTabBarBlurIntensity());
 
                 for (int a = 0, N = fragmentsArr.size(); a < N; a++) {
                     final FragmentState state = fragmentsArr.valueAt(a);
@@ -334,7 +334,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         checkOptionalTabs();
         checkReplacedFragments(false);
 
-        showAccountChangeHint();
+        /* no profile tab */
     }
 
     private void checkContactsTabBadge() {
@@ -371,8 +371,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
         tabsView = new MainTabsLayout(context, resourceProvider);
         tabsView.setClipChildren(false);
-        tabsView.setPadding(dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4));
-        tabsView.setMaxWidth(dp(328 + DialogsActivity.MAIN_TABS_MARGIN * 2));
+        tabsView.setPadding(dp(4), dp(4), dp(4), dp(4));
+        tabsView.setMaxWidth(dp(292)); /* iOS main capsule width */
 
         tabs = new GlassTabView[INDEX_PROFILE + 1];
         tabs[INDEX_CHATS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.MainTabsChats);
@@ -435,7 +435,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
         tabsViewBackground = iBlur3FactoryGlass.create(tabsView, BlurredBackgroundProviderImpl.mainTabs(resourceProvider));
         tabsViewBackground.setRadius(dp(DialogsActivity.MAIN_TABS_HEIGHT / 2f));
-        tabsViewBackground.setPadding(dp(DialogsActivity.MAIN_TABS_MARGIN - 0.334f));
+        tabsViewBackground.setPadding(0); applyTabBarBlur();
         tabsView.setBackground(tabsViewBackground);
 
         BlurredBackgroundDrawableViewFactory iBlur3FactoryFade = new BlurredBackgroundDrawableViewFactory(iBlur3SourceColor);
@@ -450,7 +450,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
         tabsViewWrapper = new FrameLayout(context);
         tabsViewWrapper.setOnClickListener(v -> {});
-        tabsViewWrapper.addView(tabsView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
+        tabBarRow = new FrameLayout(context); tabBarRow.setClipChildren(false); tabBarRow.setClipToPadding(false); tabBarRow.addView(tabsView, LayoutHelper.createFrame(292, 64, Gravity.BOTTOM | Gravity.LEFT, 17, 0, 0, DialogsActivity.MAIN_TABS_MARGIN)); searchButton = new ImageView(context); searchButton.setImageResource(R.drawable.msg_search); searchButton.setScaleType(ImageView.ScaleType.CENTER); searchButton.setColorFilter(getThemedColor(Theme.key_glass_defaultIcon)); searchButton.setContentDescription(getString(R.string.Search)); searchButtonBackground = iBlur3FactoryGlass.create(searchButton, BlurredBackgroundProviderImpl.mainTabs(resourceProvider)); searchButtonBackground.setRadius(dp(32)); searchButtonBackground.setPadding(0); searchButton.setBackground(searchButtonBackground); searchButton.setOnClickListener(v -> { selectTab(positionChats(), true); viewPager.scrollToPosition(positionChats()); AndroidUtilities.runOnUIThread(() -> { if (dialogsActivity != null && dialogsActivity.getActionBar() != null) { dialogsActivity.getActionBar().openSearchField("", true); } }, 350); }); tabBarRow.addView(searchButton, LayoutHelper.createFrame(64, 64, Gravity.BOTTOM | Gravity.LEFT, 17 + 292 + 9, 0, 0, DialogsActivity.MAIN_TABS_MARGIN)); tabsViewWrapper.addView(tabBarRow, LayoutHelper.createFrame(399, DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
         tabsViewWrapper.setClipToPadding(false);
         contentView.addView(tabsViewWrapper, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM));
 
@@ -811,7 +811,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             final int currentPosition = viewPager.getCurrentPosition();
             checkReplacedFragments(true);
             if (currentPosition != POSITION_PROFILE) {
-                dropFragmentAtPosition(POSITION_PROFILE);
+                /* no profile page */
             }
             if (pendingFolderId != null && currentPosition == positionChats() && dialogsActivity != null) {
                 dialogsActivity.scrollToFolder(pendingFolderId);
@@ -909,7 +909,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             dialogsActivity = new DialogsActivity(args);
             dialogsActivity.setMainTabsActivityController(new MainTabsActivityControllerImpl());
             return dialogsActivity;
-        } else if (position == POSITION_PROFILE) {
+        } else if (position == 3) { Bundle settingsArgs = new Bundle(); settingsArgs.putBoolean("hasMainTabs", true); return new SettingsActivity(settingsArgs); } else if (false) {
             Bundle args = new Bundle();
             args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());
             args.putBoolean("my_profile", true);
@@ -1096,7 +1096,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     }
 
     /** News or Contacts, Calls or Settings: the tabs and their pages follow the news_feed app config and the user's Calls tab setting. */
-    private void checkOptionalTabs() {
+    private void checkOptionalTabs() { if (true) { return; } /* fixed iOS tabs */
         final boolean news = getMessagesController().newsFeedAllowed();
         final boolean calls = getMessagesController().callsTabShown();
         final boolean newsChanged = news != newsTabShown, callsChanged = calls != callsTabShown;
@@ -1171,10 +1171,10 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
     private void checkUi_optionalTabsVisible(boolean animated) {
         if (tabsView != null) {
-            tabsView.setViewVisible(tabs[INDEX_NEWS], newsTabShown, animated);
-            tabsView.setViewVisible(tabs[INDEX_CONTACTS], !newsTabShown, animated);
-            tabsView.setViewVisible(tabs[INDEX_SETTINGS], !callsTabShown, animated);
-            tabsView.setViewVisible(tabs[INDEX_CALLS], callsTabShown, animated);
+            tabsView.setViewVisible(tabs[INDEX_NEWS], false, animated);
+            tabsView.setViewVisible(tabs[INDEX_CONTACTS], true, animated);
+            tabsView.setViewVisible(tabs[INDEX_SETTINGS], true, animated);
+            tabsView.setViewVisible(tabs[INDEX_CALLS], true, animated); tabsView.setViewVisible(tabs[INDEX_PROFILE], false, animated);
         }
     }
 
@@ -1259,8 +1259,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         tabsViewWrapper.setTranslationY(lerp(hiddenY, normalY, factor));
         tabsView.setClickable(factor > 1);
         tabsView.setEnabled(factor > 1);
-        tabsView.setAlpha(factor);
-        tabsView.setVisibility(factor > 0 ? View.VISIBLE : View.GONE);
+        if (tabBarRow != null) { tabBarRow.setAlpha(factor); }
+        if (tabBarRow != null) { tabBarRow.setVisibility(factor > 0 ? View.VISIBLE : View.GONE); }
     }
 
     @Override
@@ -1364,7 +1364,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     /** The one the tabs draw now; null with the blur off, they are on the color then. */
     @Nullable
     private GlassSourceRenderNode getActiveTabSource() {
-        final GlassSettings settings = GlassEngine.getCurrentGlassSettings();
+        applyTabBarBlur(); final GlassSettings settings = GlassEngine.getCurrentGlassSettings();
         if (!settings.isBlurEnabled) {
             return null;
         }
