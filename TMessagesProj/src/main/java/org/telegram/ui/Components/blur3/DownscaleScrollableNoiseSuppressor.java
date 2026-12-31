@@ -15,7 +15,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import org.telegram.messenger.LiteMode;
-import org.telegram.messenger.MediaDataController;
+import org.telegram.messenger.MediaDataController;import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.utils.RenderNodeEffects;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.blur3.capture.IBlur3Capture;
@@ -47,7 +47,7 @@ public class DownscaleScrollableNoiseSuppressor {
         }
     }
 
-    public static final int DRAW_GLASS = -2;
+    private static int blurIntensity() { return Math.max(0, Math.min(100, MessagesController.getGlobalMainSettings().getInt("tab_bar_blur_intensity", 50))); } private static float blurScale() { return Math.max(0.01f, blurIntensity() / 50f); } private int appliedBlurIntensity = -1; public static final int DRAW_GLASS = -2;
     public static final int DRAW_FROSTED_GLASS = -3;
     public static final int DRAW_FROSTED_GLASS_NO_SATURATION = -4;
 
@@ -429,25 +429,25 @@ public class DownscaleScrollableNoiseSuppressor {
                 if (simpleMode) {
                     renderNodesForGlass = new DownscaledRenderNode("glass", 0, true);
                     renderNodesForGlass.setScale(4, 4);
-                    renderNodesForGlass.setPrimaryEffectBlur(dpf2(6f), RenderNodeEffects.getSaturationX3RenderEffect());
+                    renderNodesForGlass.setPrimaryEffectBlur(dpf2(6f * blurScale()), RenderNodeEffects.getSaturationX3RenderEffect());
                 } else {
                     renderNodesForGlass = new DownscaledRenderNode("glass", 1, true);
                     renderNodesForGlass.setScale(4, 4);
-                    renderNodesForGlass.setPrimaryEffectBlur(dpf2(6f));
+                    renderNodesForGlass.setPrimaryEffectBlur(dpf2(6f * blurScale()));
                     renderNodesForGlass.setSecondaryEffect(0, RenderNodeEffects.getSaturationX3RenderEffect());
                 }
                 renderNodesForBlur = new DownscaledRenderNode("blur", 0);
                 renderNodesForBlur.setScale(8, 8);
-                renderNodesForBlur.setPrimaryEffectBlur(dpf2(40 - 1.66f));
+                renderNodesForBlur.setPrimaryEffectBlur(dpf2((40 - 1.66f) * blurScale()));
             } else if (simpleMode) {
                 renderNodesForBlur = new DownscaledRenderNode("blur", 0);
                 renderNodesForBlur.setScale(allowNoiseSuppress ? 16 : 8, allowNoiseSuppress ? 16 : 8);
-                renderNodesForBlur.setPrimaryEffectBlur(dpf2(40), RenderNodeEffects.getSaturationX3RenderEffect());
+                renderNodesForBlur.setPrimaryEffectBlur(dpf2(40 * blurScale()), RenderNodeEffects.getSaturationX3RenderEffect());
                 renderNodesForGlass = null;
             } else {
                 renderNodesForBlur = new DownscaledRenderNode("blur", 1);
                 renderNodesForBlur.setScale(8, 8);
-                renderNodesForBlur.setPrimaryEffectBlur(dpf2(40));
+                renderNodesForBlur.setPrimaryEffectBlur(dpf2(40 * blurScale()));
                 renderNodesForBlur.setSecondaryEffect(0, RenderNodeEffects.getSaturationX3RenderEffect());
                 renderNodesForGlass = null;
             }
@@ -488,7 +488,7 @@ public class DownscaleScrollableNoiseSuppressor {
     }
 
     public void setupRenderNodes(GlassPositionsArray positions) {
-        rectRenderNodesCount = positions.size();
+        rectRenderNodesCount = positions.size(); if (appliedBlurIntensity != blurIntensity()) { appliedBlurIntensity = blurIntensity(); rectRenderNodes.clear(); }
 
         while (rectRenderNodesCount > rectRenderNodes.size()) {
             rectRenderNodes.add(new SourcePart());
@@ -500,7 +500,7 @@ public class DownscaleScrollableNoiseSuppressor {
     }
 
     public void setupRenderNodes(List<RectF> positions, int count) {
-        rectRenderNodesCount = count;
+        rectRenderNodesCount = count; if (appliedBlurIntensity != blurIntensity()) { appliedBlurIntensity = blurIntensity(); rectRenderNodes.clear(); }
 
         while (rectRenderNodesCount > rectRenderNodes.size()) {
             rectRenderNodes.add(new SourcePart());
