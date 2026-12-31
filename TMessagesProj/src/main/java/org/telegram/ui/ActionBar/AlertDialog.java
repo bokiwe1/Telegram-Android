@@ -2030,7 +2030,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
         }
 
         private void addScaleAnimators(ArrayList<Animator> animators, View view, float scale) {
-            final Interpolator scaleInterpolator = new DecelerateInterpolator(2.5f);
+            final Interpolator scaleInterpolator = new OvershootInterpolator(1.2f); // iOS spring pop
             final ObjectAnimator scaleX = ObjectAnimator.ofFloat(view, View.SCALE_X, view.getScaleX(), scale);
             final ObjectAnimator scaleY = ObjectAnimator.ofFloat(view, View.SCALE_Y, view.getScaleY(), scale);
             scaleX.setDuration(WINDOW_ANIMATION_SCALE_DURATION).setInterpolator(scaleInterpolator);
