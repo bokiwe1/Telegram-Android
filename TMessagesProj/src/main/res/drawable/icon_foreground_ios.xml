@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- iOS-style blue logo (same artwork as @mipmap/ic_launcher), inset so the
-     adaptive-icon mask crops only the blue edges, not the plane ring. -->
+<!-- White plane only, large and centered on the blue adaptive background:
+     the old foreground was the whole blue launcher bitmap inset 12%, so the
+     plane shrank inside a second blue square and was hard to read. -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:drawable="@mipmap/ic_launcher"
-    android:inset="12%" />
+    android:drawable="@drawable/icon_plane"
+    android:inset="0%" />
