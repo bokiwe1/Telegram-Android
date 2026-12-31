@@ -59,13 +59,13 @@ public class LiquidGlassSettingsActivity extends BaseFragment {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundGray));
 
-        content.addView(header(context, "Liquid Glass"));
+        final LiquidGlassPreviewView preview = new LiquidGlassPreviewView(context); preview.setBlur(MainTabsActivity.getTabBarBlurIntensity()); preview.setSearchShown(MainTabsActivity.isTabBarSearchCircleShown()); preview.setBubbleRadius(SharedConfig.bubbleRadius); preview.setFontSize(SharedConfig.fontSize); content.addView(preview, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(190))); content.addView(header(context, "Liquid Glass"));
         content.addView(new SliderCell(context, "Liquid Glass Blur", "%", 0, 100,
                 MainTabsActivity::getTabBarBlurIntensity,
                 (value, stop) -> {
                     MessagesController.getGlobalMainSettings().edit()
                             .putInt(MainTabsActivity.PREF_TAB_BAR_BLUR_INTENSITY, value).apply();
-                    GlassEngine.getCurrentGlassSettings(); if (getParentActivity() != null) { getParentActivity().getWindow().getDecorView().invalidate(); } // GlassGram update(): redraw glass live while sliding
+                    preview.setBlur(value); GlassEngine.getCurrentGlassSettings(); if (getParentActivity() != null) { getParentActivity().getWindow().getDecorView().invalidate(); } // GlassGram update(): redraw glass live while sliding
                 }));
         content.addView(header(context, "Tab Bar")); TextCell searchToggle = new TextCell(context); searchToggle.heightDp = 56;
         searchToggle.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
@@ -74,7 +74,7 @@ public class LiquidGlassSettingsActivity extends BaseFragment {
             boolean shown = !MainTabsActivity.isTabBarSearchCircleShown();
             MessagesController.getGlobalMainSettings().edit()
                     .putBoolean(MainTabsActivity.PREF_TAB_BAR_SEARCH_CIRCLE, shown).apply();
-            searchToggle.setChecked(shown);
+            searchToggle.setChecked(shown); preview.setSearchShown(shown);
         });
         content.addView(searchToggle, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(56)));
@@ -84,13 +84,13 @@ public class LiquidGlassSettingsActivity extends BaseFragment {
         content.addView(new SliderCell(context, "Bubble Radius", " dp", 0, 24,
                 () -> SharedConfig.bubbleRadius,
                 (value, stop) -> {
-                    SharedConfig.bubbleRadius = value;
+                    SharedConfig.bubbleRadius = value; preview.setBubbleRadius(value);
                     mainSettings().edit().putInt("bubbleRadius", value).apply();
                 }));
         content.addView(new SliderCell(context, "Message Text Size", "", 12, 30,
                 () -> SharedConfig.fontSize,
                 (value, stop) -> {
-                    SharedConfig.fontSize = value;
+                    SharedConfig.fontSize = value; preview.setFontSize(value);
                     SharedConfig.fontSizeIsDefault = false;
                     mainSettings().edit().putInt("fons_size", value).apply();
                     if (stop) {
