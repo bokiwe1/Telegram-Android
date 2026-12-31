@@ -102,14 +102,14 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
      * when it doesn't. The app starts at Chats either way ({@link #getStartPosition}).
      */
     private int positionChats() {
-        return 2; /* Chats, iOS order */
+        return 0; /* Obrolan, GlassGram order */
     }
     private int positionNewsOrContacts() {
-        return 0; /* Contacts */
+        return 1; /* Kontak */
     }
     /** Settings, or Calls when the user asked for that tab; with News there is no Calls tab. */
-    private static final int POSITION_CALLS_OR_SETTINGS = 1; /* Calls; Settings is 3 */
-    private static final int POSITION_PROFILE = -1; /* no profile tab, like iOS */
+    private static final int POSITION_CALLS_OR_SETTINGS = 2; /* Pengaturan */
+    private static final int POSITION_PROFILE = 3; /* Profil */
 
     private static final int INDEX_CHATS = 0;
     private static final int INDEX_NEWS = 1;
@@ -119,18 +119,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     private static final int INDEX_PROFILE = 5;
 
     /** The tabs left to right: News before Chats, Contacts after it (only one of the two is shown). */
-    private static final int[] TABS_ORDER = {INDEX_CONTACTS, INDEX_CALLS, INDEX_CHATS, INDEX_SETTINGS, INDEX_NEWS, INDEX_PROFILE};
+    private static final int[] TABS_ORDER = {INDEX_CHATS, INDEX_CONTACTS, INDEX_SETTINGS, INDEX_PROFILE, INDEX_NEWS, INDEX_CALLS};
 
-    private int indexToPosition(int index) {
-        switch (index) {
-            case INDEX_CHATS: return positionChats();
-            case INDEX_NEWS:
-            case INDEX_CONTACTS: return positionNewsOrContacts();
-            case INDEX_SETTINGS: return 3; case INDEX_CALLS:
-            return POSITION_CALLS_OR_SETTINGS;
-            default: return POSITION_PROFILE;
-        }
-    }
+    private int indexToPosition(int index) { switch (index) { case INDEX_CHATS: return 0; case INDEX_CONTACTS: return 1; case INDEX_SETTINGS: return 2; case INDEX_PROFILE: return 3; default: return -1; } }
 
     /**
      * What the first two pages and the page at {@link #POSITION_CALLS_OR_SETTINGS} are now. Known from the constructor on:
@@ -169,7 +160,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
         // the pages are made by these two, and checkOptionalTabs() keeps them, the tabs and the pages together
         newsTabShown = getMessagesController().newsFeedAllowed();
-        callsTabShown = true; newsTabShown = false; /* iOS tabs are fixed */
+        callsTabShown = false; newsTabShown = false; /* iOS tabs are fixed */
 
         Bulletin.Delegate delegate = new Bulletin.Delegate() {
             @Override
@@ -909,7 +900,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             dialogsActivity = new DialogsActivity(args);
             dialogsActivity.setMainTabsActivityController(new MainTabsActivityControllerImpl());
             return dialogsActivity;
-        } else if (position == 3) { Bundle settingsArgs = new Bundle(); settingsArgs.putBoolean("hasMainTabs", true); return new SettingsActivity(settingsArgs); } else if (false) {
+        } else if (false) { Bundle settingsArgs = new Bundle(); settingsArgs.putBoolean("hasMainTabs", true); return new SettingsActivity(settingsArgs); } else if (position == 3) {
             Bundle args = new Bundle();
             args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());
             args.putBoolean("my_profile", true);
@@ -1174,7 +1165,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             tabsView.setViewVisible(tabs[INDEX_NEWS], false, animated);
             tabsView.setViewVisible(tabs[INDEX_CONTACTS], true, animated);
             tabsView.setViewVisible(tabs[INDEX_SETTINGS], true, animated);
-            tabsView.setViewVisible(tabs[INDEX_CALLS], true, animated); tabsView.setViewVisible(tabs[INDEX_PROFILE], false, animated);
+            tabsView.setViewVisible(tabs[INDEX_CALLS], false, animated); tabsView.setViewVisible(tabs[INDEX_PROFILE], true, animated); tabsView.setViewVisible(tabs[INDEX_CHATS], true, animated);
         }
     }
 
@@ -1235,7 +1226,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         }
 
         final float animatedPosition = viewPager.getPositionAnimated();
-        final float isProfile = 1f - MathUtils.clamp(Math.abs(POSITION_PROFILE - animatedPosition), 0, 1);
+        final float isProfile = 1f - MathUtils.clamp(Math.abs(-10 - animatedPosition), 0, 1);
         final float hide = 1f - AndroidUtilities.getNavigationBarThirdButtonsFactor(0, 1f, navigationBarHeight);
         float alpha = (1f - isProfile * hide) * animatorTabsVisible.getFloatValue();
         if (tabletLayout) {
