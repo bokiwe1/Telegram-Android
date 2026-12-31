@@ -4538,7 +4538,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                 }
                 delegate.didPressAttachButton();
             });
-            attachButton.setContentDescription(getString(R.string.AccDescrAttachButton));
+            attachButton.setContentDescription(getString(R.string.AccDescrAttachButton)); attachButton.setBackground(Theme.createInsetRoundRectDrawable(Theme.multAlpha(getThemedColor(Theme.key_glass_defaultIcon), 0.12f), dp(22), dp(4)));
             updateFieldRight(1);
         }
 
