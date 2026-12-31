@@ -65,7 +65,7 @@ public class LiquidGlassSettingsActivity extends BaseFragment {
                 (value, stop) -> {
                     MessagesController.getGlobalMainSettings().edit()
                             .putInt(MainTabsActivity.PREF_TAB_BAR_BLUR_INTENSITY, value).apply();
-                    GlassEngine.getCurrentGlassSettings();
+                    GlassEngine.getCurrentGlassSettings(); if (getParentActivity() != null) { getParentActivity().getWindow().getDecorView().invalidate(); } // GlassGram update(): redraw glass live while sliding
                 }));
         TextCell searchToggle = new TextCell(context);
         searchToggle.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
