@@ -150,7 +150,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     private IUpdateLayout updateLayout;
 
     private UpdateLayoutWrapper updateLayoutWrapper;
-    private FrameLayout tabsViewWrapper; private FrameLayout tabBarRow; private ImageView searchButton; private BlurredBackgroundDrawable searchButtonBackground; private int appliedTabBarBlurIntensity = -1; public static final String PREF_TAB_BAR_BLUR_INTENSITY = "tab_bar_blur_intensity"; public static int getTabBarBlurIntensity() { int v = MessagesController.getGlobalMainSettings().getInt(PREF_TAB_BAR_BLUR_INTENSITY, 50); return Math.max(0, Math.min(100, v)); } private void applyTabBarBlur() { int intensity = getTabBarBlurIntensity(); if (intensity == appliedTabBarBlurIntensity || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) { return; } appliedTabBarBlurIntensity = intensity; float radius = dp(intensity * 0.2f); if (iBlur3SourceTabGlass != null) { iBlur3SourceTabGlass.setBlur(radius); } if (iBlur3SourceTabFrosted != null) { iBlur3SourceTabFrosted.setBlur(radius); } }
+    private FrameLayout tabsViewWrapper; private FrameLayout tabBarRow; private ImageView searchButton; private BlurredBackgroundDrawable searchButtonBackground; private int appliedTabBarBlurIntensity = -1; public static final String PREF_TAB_BAR_BLUR_INTENSITY = "tab_bar_blur_intensity"; public static final String PREF_TAB_BAR_SEARCH_CIRCLE = "tab_bar_search_circle"; public static boolean isTabBarSearchCircleShown() { return MessagesController.getGlobalMainSettings().getBoolean(PREF_TAB_BAR_SEARCH_CIRCLE, true); } public static int getTabBarBlurIntensity() { int v = MessagesController.getGlobalMainSettings().getInt(PREF_TAB_BAR_BLUR_INTENSITY, 50); return Math.max(0, Math.min(100, v)); } private void applyTabBarBlur() { int intensity = getTabBarBlurIntensity(); if (intensity == appliedTabBarBlurIntensity || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) { return; } appliedTabBarBlurIntensity = intensity; float radius = dp(intensity * 0.2f); if (iBlur3SourceTabGlass != null) { iBlur3SourceTabGlass.setBlur(radius); } if (iBlur3SourceTabFrosted != null) { iBlur3SourceTabFrosted.setBlur(radius); } }
     private MainTabsLayout tabsView;
     private BlurredBackgroundDrawable tabsViewBackground;
     private View fadeView;
@@ -329,7 +329,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     public void onResume() {
         super.onResume();
         blur3_updateColors();
-        checkContactsTabBadge();
+        checkContactsTabBadge(); applySearchCircleVisibility();
         checkUnreadCount(true);
         checkOptionalTabs();
         checkReplacedFragments(false);
@@ -451,7 +451,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         tabsViewWrapper = new FrameLayout(context);
         tabsViewWrapper.setOnClickListener(v -> {});
         tabBarRow = new FrameLayout(context); tabBarRow.setClipChildren(false); tabBarRow.setClipToPadding(false); tabBarRow.addView(tabsView, LayoutHelper.createFrame(292, 64, Gravity.BOTTOM | Gravity.LEFT, 17, 0, 0, DialogsActivity.MAIN_TABS_MARGIN)); searchButton = new ImageView(context); searchButton.setImageResource(R.drawable.msg_search); searchButton.setScaleType(ImageView.ScaleType.CENTER); searchButton.setColorFilter(getThemedColor(Theme.key_glass_defaultIcon)); searchButton.setContentDescription(getString(R.string.Search)); searchButtonBackground = iBlur3FactoryGlass.create(searchButton, BlurredBackgroundProviderImpl.mainTabs(resourceProvider)); searchButtonBackground.setRadius(dp(32)); searchButtonBackground.setPadding(0); searchButton.setBackground(searchButtonBackground); searchButton.setOnClickListener(v -> { selectTab(positionChats(), true); viewPager.scrollToPosition(positionChats()); AndroidUtilities.runOnUIThread(() -> { if (dialogsActivity != null && dialogsActivity.getActionBar() != null) { dialogsActivity.getActionBar().openSearchField("", true); } }, 350); }); tabBarRow.addView(searchButton, LayoutHelper.createFrame(64, 64, Gravity.BOTTOM | Gravity.LEFT, 17 + 292 + 9, 0, 0, DialogsActivity.MAIN_TABS_MARGIN)); tabsViewWrapper.addView(tabBarRow, LayoutHelper.createFrame(399, DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
-        tabsViewWrapper.setClipToPadding(false);
+        tabsViewWrapper.setClipToPadding(false); applySearchCircleVisibility();
         contentView.addView(tabsViewWrapper, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM));
 
         updateLayoutWrapper = new UpdateLayoutWrapper(context);
@@ -467,7 +467,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         return contentView;
     }
 
-    private void checkUnreadCount(boolean animated) {
+    private void applySearchCircleVisibility() { if (tabsView == null || searchButton == null) { return; } final boolean shown = isTabBarSearchCircleShown(); searchButton.setVisibility(shown ? View.VISIBLE : View.GONE); final int width = shown ? 292 : 365; tabsView.setMaxWidth(dp(width)); final FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) tabsView.getLayoutParams(); if (lp != null) { lp.width = dp(width); tabsView.setLayoutParams(lp); } } private void checkUnreadCount(boolean animated) {
         if (tabsView == null) {
             return;
         }
