@@ -294,7 +294,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
         items.add(Item.asInfo(""));
 
         items.add(Item.asSwitch(LocaleController.getString(R.string.LiteSmoothTransitions), SWITCH_TYPE_SMOOTH_TRANSITIONS));
-        items.add(Item.asInfo(LocaleController.getString("LiteSmoothTransitionsInfo"))); items.add(Item.asHeader("Glass Tab Bar")); items.add(Item.asSwitch("Search Button", SWITCH_TYPE_TAB_BAR_SEARCH)); items.add(Item.asBlurSlider()); items.add(Item.asInfo("Blur intensity of the floating glass tab bar capsule."));
+        items.add(Item.asInfo(LocaleController.getString("LiteSmoothTransitionsInfo")));        
 
         adapter.setItems(oldItems, items);
     }
