@@ -294,7 +294,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
         items.add(Item.asInfo(""));
 
         items.add(Item.asSwitch(LocaleController.getString(R.string.LiteSmoothTransitions), SWITCH_TYPE_SMOOTH_TRANSITIONS));
-        items.add(Item.asInfo(LocaleController.getString("LiteSmoothTransitionsInfo")));
+        items.add(Item.asInfo(LocaleController.getString("LiteSmoothTransitionsInfo"))); items.add(Item.asHeader("Glass Tab Bar")); items.add(Item.asBlurSlider()); items.add(Item.asInfo("Blur intensity of the floating glass tab bar capsule."));
 
         adapter.setItems(oldItems, items);
     }
@@ -335,7 +335,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
             if (item.viewType == VIEW_TYPE_SWITCH || item.viewType == VIEW_TYPE_CHECKBOX) {
                 ((SwitchCell) child).update(item);
             } else if (item.viewType == VIEW_TYPE_SLIDER) {
-                ((PowerSaverSlider) child).update();
+                if (child instanceof BlurSliderCell) { ((BlurSliderCell) child).update(); } else { ((PowerSaverSlider) child).update(); }
             }
         }
 
@@ -350,7 +350,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
     private static final int VIEW_TYPE_INFO = 2;
     private static final int VIEW_TYPE_SWITCH = 3;
     private static final int VIEW_TYPE_CHECKBOX = 4;
-    private static final int VIEW_TYPE_SWITCH2 = 5;
+    private static final int VIEW_TYPE_SWITCH2 = 5; private static final int VIEW_TYPE_BLUR_SLIDER = 6;
 
     public static final int SWITCH_TYPE_SMOOTH_TRANSITIONS = 1;
 
@@ -363,9 +363,9 @@ public class LiteModeSettingsActivity extends BaseFragment {
             View view = null;
             if (viewType == VIEW_TYPE_HEADER) {
                 view = new HeaderCell(context);
-            } else if (viewType == VIEW_TYPE_SLIDER) {
-                PowerSaverSlider powerSaverSlider = new PowerSaverSlider(context);
-                view = powerSaverSlider;
+            } else if (viewType == VIEW_TYPE_SLIDER || viewType == VIEW_TYPE_BLUR_SLIDER) {
+                view = viewType == VIEW_TYPE_BLUR_SLIDER ? new BlurSliderCell(context) : new PowerSaverSlider(context);
+                /* view set above */
             } else if (viewType == VIEW_TYPE_INFO) {
                 view = new TextInfoPrivacyCell(context) {
                     @Override
@@ -402,9 +402,9 @@ public class LiteModeSettingsActivity extends BaseFragment {
             if (viewType == VIEW_TYPE_HEADER) {
                 HeaderCell headerCell = (HeaderCell) holder.itemView;
                 headerCell.setText(item.text);
-            } else if (viewType == VIEW_TYPE_SLIDER) {
-                PowerSaverSlider powerSaverSlider = (PowerSaverSlider) holder.itemView;
-                powerSaverSlider.update();
+            } else if (viewType == VIEW_TYPE_SLIDER || viewType == VIEW_TYPE_BLUR_SLIDER) {
+                if (holder.itemView instanceof BlurSliderCell) { ((BlurSliderCell) holder.itemView).update(); } else { ((PowerSaverSlider) holder.itemView).update(); }
+                /* updated above */
 //                updateSlider(slideChooseView);
             } else if (viewType == VIEW_TYPE_INFO) {
                 TextInfoPrivacyCell textInfoPrivacyCell = (TextInfoPrivacyCell) holder.itemView;
@@ -694,7 +694,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
         }
     }
 
-    private class PowerSaverSlider extends FrameLayout implements Theme.Colorable {
+    private class BlurSliderCell extends FrameLayout { private final TextView label; private final SeekBarView seek; BlurSliderCell(Context context) { super(context); label = new TextView(context); label.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15); label.setTypeface(AndroidUtilities.bold()); ThemeBind.textColor(label, Theme.key_windowBackgroundWhiteBlueHeader); addView(label, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.FILL_HORIZONTAL, 21, 17, 21, 0)); seek = new SeekBarView(context, true, null); seek.setReportChanges(true); seek.setDelegate(new SeekBarView.SeekBarViewDelegate() { @Override public void onSeekBarDrag(boolean stop, float progress) { int v = Math.round(progress * 100f); MessagesController.getGlobalMainSettings().edit().putInt(MainTabsActivity.PREF_TAB_BAR_BLUR_INTENSITY, v).apply(); label.setText("Tab Bar Blur Intensity: " + v + "%"); GlassEngine.getCurrentGlassSettings(); } @Override public void onSeekBarPressed(boolean pressed) {} @Override public CharSequence getContentDescription() { return label.getText(); } }); addView(seek, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 44, Gravity.TOP, 6, 44, 6, 0)); update(); } public void update() { int v = MainTabsActivity.getTabBarBlurIntensity(); label.setText("Tab Bar Blur Intensity: " + v + "%"); seek.setProgress(v / 100f); } @Override protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) { super.onMeasure(MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(dp(96), MeasureSpec.EXACTLY)); } } private class PowerSaverSlider extends FrameLayout implements Theme.Colorable {
 
         BatteryDrawable batteryIcon;
         SpannableStringBuilder batteryText;
@@ -1050,7 +1050,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
         public static Item asHeader(CharSequence text) {
             return new Item(VIEW_TYPE_HEADER, text, 0, 0, 0);
         }
-        public static Item asSlider() {
+        public static Item asBlurSlider() { return new Item(VIEW_TYPE_BLUR_SLIDER, null, 0, 0, 0); } public static Item asSlider() {
             return new Item(VIEW_TYPE_SLIDER, null, 0, 0, 0);
         }
         public static Item asInfo(CharSequence text) {
