@@ -3250,8 +3250,8 @@ public class ChatActivityEnterView extends FrameLayout implements
         BlobDrawable tinyWaveDrawable = new BlobDrawable(11, LiteMode.FLAGS_CHAT);
         BlobDrawable bigWaveDrawable = new BlobDrawable(12, LiteMode.FLAGS_CHAT);
 
-        private float circleRadius = dpf2(41);
-        private float circleRadiusAmplitude = dp(30);
+        private float circleRadius = dpf2(48);
+        private float circleRadiusAmplitude = dp(34);
         RectF rectF = new RectF();
 
         boolean incIdle;
@@ -3280,12 +3280,12 @@ public class ChatActivityEnterView extends FrameLayout implements
             virtualViewHelper = new VirtualViewHelper(this);
             ViewCompat.setAccessibilityDelegate(this, virtualViewHelper);
 
-            tinyWaveDrawable.minRadius = dp(47);
-            tinyWaveDrawable.maxRadius = dp(55);
+            tinyWaveDrawable.minRadius = dp(54);
+            tinyWaveDrawable.maxRadius = dp(63);
             tinyWaveDrawable.generateBlob();
 
-            bigWaveDrawable.minRadius = dp(47);
-            bigWaveDrawable.maxRadius = dp(55);
+            bigWaveDrawable.minRadius = dp(54);
+            bigWaveDrawable.maxRadius = dp(63);
             bigWaveDrawable.generateBlob();
             iconScale = 1f;
 
