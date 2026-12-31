@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- iOS-style blue logo (same artwork as @mipmap/ic_launcher), inset so the
+     adaptive-icon mask crops only the blue edges, not the plane ring. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@mipmap/ic_launcher"
+    android:inset="12%" />
