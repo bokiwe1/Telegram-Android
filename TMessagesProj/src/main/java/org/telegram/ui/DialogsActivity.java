@@ -3375,7 +3375,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             });
         }
 
-        searchItem.setSearchFieldHint("Cari Obrolan");
+        searchItem.setSearchFieldHint("Cari Obrolan"); if (initialDialogsType == DIALOGS_TYPE_DEFAULT && !onlySelect) { actionBar.setCenterTitleAndGlass(true); }
         searchItem.setContentDescription(getString(R.string.Search));
         if (onlySelect) {
             actionBar.setBackButtonImage(R.drawable.ic_ab_back);
