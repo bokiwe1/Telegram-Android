@@ -2907,7 +2907,7 @@ public class EmojiView extends FrameLayout implements
 
         setBlurredBackgroundDrawableFactory(blurredBackgroundDrawableFactory);
 
-        glassEngine.setRoot(this); if (glassDesign && bottomTabContainerBackground != null) { bottomTabContainerBackground.setBackground(blurredBackgroundDrawableFactory.create(bottomTabContainerBackground).setRadius(dp(24))); bottomTabContainer.setPadding(dp(16), 0, dp(16), dp(10)); if (pager != null) { pager.setPadding(0, 0, 0, dp(58)); pager.setClipToPadding(false); } // KiwGram: kapsul Emoji/GIF/Stiker presisi, grid tidak tertimpa }
+        glassEngine.setRoot(this); if (glassDesign && bottomTabContainerBackground != null) { bottomTabContainerBackground.setBackground(blurredBackgroundDrawableFactory.create(bottomTabContainerBackground).setRadius(dp(24))); bottomTabContainer.setPadding(dp(16), 0, dp(16), dp(10)); if (pager != null) { pager.setPadding(0, 0, 0, dp(58)); pager.setClipToPadding(false); } } // KiwGram: kapsul Emoji/GIF/Stiker presisi, grid tidak tertimpa
         glassEngine.setGlassInvalidationListener(this::invalidateBlurCaptures);
     }
 
