@@ -73,7 +73,7 @@ public class LiteMode {
         FLAG_AUTOPLAY_GIFS |
         FLAG_CHAT_THANOS |
         FLAG_PARTICLES
-    ); // 204383
+    | FLAG_LIQUID_GLASS ); // KiwGram
     public static int PRESET_HIGH = (
         FLAGS_ANIMATED_STICKERS |
         FLAGS_ANIMATED_EMOJI |
@@ -87,7 +87,7 @@ public class LiteMode {
         FLAG_AUTOPLAY_VIDEOS |
         FLAG_AUTOPLAY_GIFS |
         FLAG_PARTICLES
-    ); // 262143
+    | FLAG_LIQUID_GLASS ); // KiwGram: Liquid Glass on by default
     public static int PRESET_POWER_SAVER = 0;
 
     private static int BATTERY_LOW = 10;
@@ -279,7 +279,7 @@ public class LiteMode {
         if (!preferences.contains("lite_mode6")) {
             if (preferences.contains("lite_mode5")) {
                 defaultValue = preferences.getInt("lite_mode5", defaultValue);
-                defaultValue &=~ FLAG_LIQUID_GLASS;
+                defaultValue |= FLAG_LIQUID_GLASS | FLAG_CHAT_BLUR; // KiwGram default on
                 preferences.edit().putInt("lite_mode6", defaultValue).apply();
             } else if (preferences.contains("lite_mode4")) {
                 defaultValue = preferences.getInt("lite_mode4", defaultValue);
@@ -343,7 +343,7 @@ public class LiteMode {
         }
 
         int prevValue = value;
-        value = preferences.getInt("lite_mode6", defaultValue);
+        value = preferences.getInt("lite_mode6", defaultValue);         if (!preferences.contains("kiwgram_liquid_glass_on")) { value |= FLAG_LIQUID_GLASS | FLAG_CHAT_BLUR; preferences.edit().putInt("lite_mode6", value).putBoolean("kiwgram_liquid_glass_on", true).apply(); }
         if (loaded) {
             onFlagsUpdate(prevValue, value);
         }
