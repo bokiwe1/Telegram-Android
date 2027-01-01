@@ -458,7 +458,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         return contentView;
     }
 
-    private void applySearchCircleVisibility() { if (tabsView == null || searchButton == null) { return; } final boolean shown = isTabBarSearchCircleShown(); searchButton.setVisibility(shown ? View.VISIBLE : View.GONE); final int width = shown ? 292 : 365; tabsView.setMaxWidth(dp(width)); final FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) tabsView.getLayoutParams(); if (lp != null) { lp.width = dp(width); tabsView.setLayoutParams(lp); } } private void checkUnreadCount(boolean animated) {
+    private void applySearchCircleVisibility() { if (tabsView == null || searchButton == null) { return; } final boolean shown = isTabBarSearchCircleShown(); searchButton.setVisibility(shown ? View.VISIBLE : View.GONE); final int rowWidth = Math.min(365, Math.max(280, (int) (AndroidUtilities.displaySize.x / AndroidUtilities.density) - 16)); final int width = shown ? rowWidth - 73 : rowWidth; if (tabBarRow != null) { final FrameLayout.LayoutParams rowLp = (FrameLayout.LayoutParams) tabBarRow.getLayoutParams(); if (rowLp != null) { rowLp.width = dp(rowWidth); rowLp.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL; tabBarRow.setLayoutParams(rowLp); } final FrameLayout.LayoutParams searchLp = (FrameLayout.LayoutParams) searchButton.getLayoutParams(); if (searchLp != null) { searchLp.width = dp(64); searchLp.height = dp(64); searchLp.leftMargin = dp(width + 9); searchLp.gravity = Gravity.BOTTOM | Gravity.LEFT; searchButton.setLayoutParams(searchLp); } } tabsView.setMaxWidth(dp(width)); final FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) tabsView.getLayoutParams(); if (lp != null) { lp.width = dp(width); lp.height = dp(64); lp.leftMargin = 0; lp.gravity = Gravity.BOTTOM | Gravity.LEFT; tabsView.setLayoutParams(lp); } } private void checkUnreadCount(boolean animated) {
         if (tabsView == null) {
             return;
         }
@@ -1248,8 +1248,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         final float scale = lerp(0.85f, 1f, factor);
 
         tabsViewWrapper.setTranslationY(lerp(hiddenY, normalY, factor));
-        tabsView.setClickable(factor > 1);
-        tabsView.setEnabled(factor > 1);
+        tabsView.setClickable(factor > 0.5f);
+        tabsView.setEnabled(factor > 0.5f);
         if (tabBarRow != null) { tabBarRow.setAlpha(factor); }
         if (tabBarRow != null) { tabBarRow.setVisibility(factor > 0 ? View.VISIBLE : View.GONE); }
     }
