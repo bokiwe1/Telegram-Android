@@ -96,7 +96,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
 
     private BlurredBackgroundDrawable glassDrawable;
     private BlurredBackgroundDrawable glassDrawableBack;
-    private BlurredBackgroundDrawable glassDrawableMenu;
+    private BlurredBackgroundDrawable glassDrawableMenu; private BlurredBackgroundDrawable glassDrawableMenu2;
     private INavigationLayout.BackButtonState backButtonState = INavigationLayout.BackButtonState.BACK;
     public ImageView backButtonImageView;
     private BackupImageView avatarSearchImageView;
@@ -253,7 +253,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
                 .setPadding(dp(6));
 
         if (menu != null) {
-            menu.setTranslationX(-dp(10));
+            menu.setTranslationX(-dp(2)); glassDrawableMenu2 = factory.create(this).setColorProvider(colorProvider).setRadius(dp(23)).setPadding(dp(6));
             menu.setGlassMode(true);
         }
         if (actionMode != null) {
@@ -2503,7 +2503,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
                     glassDrawable.draw(canvas);
                 }
             } else {
-                final int menuWidthWithPadding = menuWidth + ((hasForcedMenuWidth || hasForcedMenuMinWidth) ? (menuWidth > 0 ? p : 0) : (int) (p * animatorHasMenuItems.getFloatValue()));
+                final int menuWidthWithPadding = menuWidth + (chatAvatarContainer != null && chatAvatarContainer.hasVisibleAvatar() ? dp(58) : 0) + ((hasForcedMenuWidth || hasForcedMenuMinWidth) ? (menuWidth > 0 ? p : 0) : (int) (p * animatorHasMenuItems.getFloatValue()));
                 final int rightOffset = lerp(menuWidthWithPadding, Math.max(menuWidthWithPadding, p + s), chatAvatarContainer == null ? 0f : 1f - animatorAvatarContainerHasAvatar.getFloatValue());
 
                 final int leftDefault = lerp(hasBackButton ? backCapsuleWidth - p : 0, backCapsuleWidth - p, chatAvatarContainer == null? 0f : 1f - animatorAvatarContainerHasAvatar.getFloatValue());
@@ -2511,7 +2511,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
                 final int widthDefault = rightDefault - leftDefault;
                 final int left, right;
                 if (chatAvatarContainer != null) {
-                    final int width = lerp(Math.min(widthDefault, (int) animatorAvatarContainerWidth.getFactor() + p * 2), widthDefault, Math.max(searchFactor, actionModeFactor));
+                    final int width = lerp(Math.min(widthDefault, (int) animatorAvatarContainerWidth.getFactor() + p * 2 - (chatAvatarContainer.hasVisibleAvatar() ? dp(58) : 0)), widthDefault, Math.max(searchFactor, actionModeFactor));
                     left = (rightDefault + leftDefault - width) / 2;
                     right = left + width;
 
@@ -2537,7 +2537,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
             glassDrawableBack.draw(canvas); if (backUnread > 0) { backUnreadPaint.setColor(itemsColor != 0 ? itemsColor : Color.BLACK); canvas.drawText(backUnreadText, dp(40), (t + b) / 2f + dp(5), backUnreadPaint); }
         }
         if (glassDrawableMenu != null && menuWidth > 0 && !glassOnlyBack && !doNotDrawGlassMenu && !isMenuPillInOverlay()) {
-            glassDrawableMenu.setBounds(getWidth() - Math.max(s, menuWidth) - p * 2, t, getWidth(), b);
+            glassDrawableMenu.setBounds(getWidth() - s - p * 2, t, getWidth(), b); if (glassDrawableMenu2 == null && glassFactory != null) { glassDrawableMenu2 = glassFactory.create(this).setColorProvider(glassColorProvider).setRadius(dp(23)).setPadding(dp(6)); } if (glassDrawableMenu2 != null && menuWidth > s + dp(8)) { glassDrawableMenu2.setBounds(getWidth() - s - p * 2 - dp(54), t, getWidth() - dp(54), b); glassDrawableMenu2.setAlpha(hasForcedMenuWidth ? 255 : (int) (255 * animatorHasMenuItems.getFloatValue())); glassDrawableMenu2.draw(canvas); }
             glassDrawableMenu.setAlpha(hasForcedMenuWidth ? 255 : (int) (255 * animatorHasMenuItems.getFloatValue()));
             glassDrawableMenu.draw(canvas);
         }
@@ -2614,7 +2614,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
             glassDrawable.updateColors();
         }
         if (glassDrawableMenu != null) {
-            glassDrawableMenu.updateColors();
+            glassDrawableMenu.updateColors(); if (glassDrawableMenu2 != null) { glassDrawableMenu2.updateColors(); }
         }
         if (glassDrawableBack != null) {
             glassDrawableBack.updateColors();
