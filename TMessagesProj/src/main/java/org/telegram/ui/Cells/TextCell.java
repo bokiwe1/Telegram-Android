@@ -951,7 +951,7 @@ public class TextCell extends FrameLayout implements Theme.Colorable {
     }
 
     public void setChecked(boolean checked) {
-        checkBox.setChecked(checked, true);
+        if (checkBox != null) { checkBox.setChecked(checked, true); }
     }
 
     @Override
