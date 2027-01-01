@@ -155,8 +155,8 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
         if ((selectedFactor > 0 || attachBubble) && !skipDrawSelector) {
             final float alpha = AnimatorUtils.DECELERATE_INTERPOLATOR.getInterpolation(selectedFactor);
 
-            paintCounterBackground.setColor(Theme.multAlpha(colorSelected, attachBubble ? 0.05f + 0.13f * alpha : 0.09f * alpha));
-            tmpRectF.set(0, 0, viewWidth, getHeight());
+            paintCounterBackground.setColor(Theme.multAlpha(colorSelected, attachBubble ? 0.10f + 0.14f * alpha : 0.09f * alpha));
+            tmpRectF.set(attachBubble ? dp(2) : 0, attachBubble ? dp(2) : 0, viewWidth - (attachBubble ? dp(2) : 0), getHeight() - (attachBubble ? dp(2) : 0));
             final float r = Math.min(tmpRectF.width(), tmpRectF.height()) / 2f;
             final float s = lerp(attachBubble ? 0.92f : 0.6f, 1, selectedFactor) * MathUtils.clamp(attachScale, 0, 1);
             canvas.save();
