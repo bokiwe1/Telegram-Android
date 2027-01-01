@@ -2707,10 +2707,10 @@ public class EmojiView extends FrameLayout implements
         bottomTabContainer = new FrameLayout(context);
 
         bottomTabContainerBackground = new View(context);
-        bottomTabContainer.addView(bottomTabContainerBackground, new FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, AndroidUtilities.dp(40), Gravity.LEFT | Gravity.BOTTOM));
+        bottomTabContainer.addView(bottomTabContainerBackground, new FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, AndroidUtilities.dp(48), Gravity.LEFT | Gravity.BOTTOM));
 
         if (needSearch) {
-            addView(bottomTabContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.BOTTOM));
+            addView(bottomTabContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 58, Gravity.BOTTOM));
             bottomTabContainer.addView(backspaceButton, LayoutHelper.createFrame(48, 48, Gravity.BOTTOM | Gravity.RIGHT, 2, 0, 2, 0));
 
             if (needStickers) {
@@ -2907,7 +2907,7 @@ public class EmojiView extends FrameLayout implements
 
         setBlurredBackgroundDrawableFactory(blurredBackgroundDrawableFactory);
 
-        glassEngine.setRoot(this); if (glassDesign && bottomTabContainerBackground != null) { bottomTabContainerBackground.setBackground(blurredBackgroundDrawableFactory.create(bottomTabContainerBackground).setRadius(dp(24))); bottomTabContainer.setPadding(dp(12), 0, dp(12), dp(6)); }
+        glassEngine.setRoot(this); if (glassDesign && bottomTabContainerBackground != null) { bottomTabContainerBackground.setBackground(blurredBackgroundDrawableFactory.create(bottomTabContainerBackground).setRadius(dp(24))); bottomTabContainer.setPadding(dp(16), 0, dp(16), dp(10)); if (pager != null) { pager.setPadding(0, 0, 0, dp(58)); pager.setClipToPadding(false); } // KiwGram: kapsul Emoji/GIF/Stiker presisi, grid tidak tertimpa }
         glassEngine.setGlassInvalidationListener(this::invalidateBlurCaptures);
     }
 
@@ -5697,14 +5697,14 @@ public class EmojiView extends FrameLayout implements
                 background.setColorFilter(new PorterDuffColorFilter(bgColor, PorterDuff.Mode.MULTIPLY));
             }
         } else {
-            setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 170) : getThemedColor(Theme.key_chat_emojiPanelBackground));
+            setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 96) : getThemedColor(Theme.key_chat_emojiPanelBackground));
             if (needEmojiSearch) {
-                if (!glassDesign) if (!glassDesign) bottomTabContainerBackground.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 170) : getThemedColor(Theme.key_chat_emojiPanelBackground));
+                if (!glassDesign) if (!glassDesign) bottomTabContainerBackground.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 96) : getThemedColor(Theme.key_chat_emojiPanelBackground));
             }
         }
         if (emojiTabs != null) {
             if (shouldDrawBackground) {
-                emojiTabs.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 170) : getThemedColor(Theme.key_chat_emojiPanelBackground));
+                emojiTabs.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 96) : getThemedColor(Theme.key_chat_emojiPanelBackground));
                 emojiTabsShadow.setBackgroundColor(getThemedColor(Theme.key_chat_emojiPanelShadowLine));
             } else {
                 emojiTabs.setBackground(null);
@@ -5726,7 +5726,7 @@ public class EmojiView extends FrameLayout implements
                 continue;
             }
             if (shouldDrawBackground) {
-                searchField.backgroundView.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 170) : getThemedColor(Theme.key_chat_emojiPanelBackground));
+                searchField.backgroundView.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 96) : getThemedColor(Theme.key_chat_emojiPanelBackground));
             } else {
                 searchField.backgroundView.setBackground(null);
             }
@@ -5750,7 +5750,7 @@ public class EmojiView extends FrameLayout implements
             stickersTab.setIndicatorColor(getThemedColor(Theme.key_chat_emojiPanelStickerPackSelectorLine));
             stickersTab.setUnderlineColor(getThemedColor(Theme.key_chat_emojiPanelShadowLine));
             if (shouldDrawBackground) {
-                stickersTab.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 170) : getThemedColor(Theme.key_chat_emojiPanelBackground));
+                stickersTab.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 96) : getThemedColor(Theme.key_chat_emojiPanelBackground));
             } else {
                 stickersTab.setBackground(null);
             }
@@ -5759,7 +5759,7 @@ public class EmojiView extends FrameLayout implements
             gifTabs.setIndicatorColor(getThemedColor(Theme.key_chat_emojiPanelStickerPackSelectorLine));
             gifTabs.setUnderlineColor(getThemedColor(Theme.key_chat_emojiPanelShadowLine));
             if (shouldDrawBackground) {
-                gifTabs.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 170) : getThemedColor(Theme.key_chat_emojiPanelBackground));
+                gifTabs.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 96) : getThemedColor(Theme.key_chat_emojiPanelBackground));
             } else {
                 gifTabs.setBackground(null);
             }
@@ -5860,7 +5860,7 @@ public class EmojiView extends FrameLayout implements
                 setBackgroundResource(R.drawable.smiles_popup);
                 getBackground().setColorFilter(new PorterDuffColorFilter(getThemedColor(Theme.key_chat_emojiPanelBackground), PorterDuff.Mode.MULTIPLY));
                 if (needEmojiSearch && shouldDrawBackground) {
-                    if (!glassDesign) bottomTabContainerBackground.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 170) : getThemedColor(Theme.key_chat_emojiPanelBackground));
+                    if (!glassDesign) bottomTabContainerBackground.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 96) : getThemedColor(Theme.key_chat_emojiPanelBackground));
                 }
                 currentBackgroundType = 1;
             }
@@ -5872,9 +5872,9 @@ public class EmojiView extends FrameLayout implements
                     setElevation(0);
                 }
                 if (shouldDrawBackground) {
-                    setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 170) : getThemedColor(Theme.key_chat_emojiPanelBackground));
+                    setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 96) : getThemedColor(Theme.key_chat_emojiPanelBackground));
                     if (needEmojiSearch) {
-                        if (!glassDesign) bottomTabContainerBackground.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 170) : getThemedColor(Theme.key_chat_emojiPanelBackground));
+                        if (!glassDesign) bottomTabContainerBackground.setBackgroundColor(glassDesign ? ColorUtils.setAlphaComponent(getThemedColor(Theme.key_chat_emojiPanelBackground), 96) : getThemedColor(Theme.key_chat_emojiPanelBackground));
                     }
                 }
                 currentBackgroundType = 0;
