@@ -2358,7 +2358,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         }
     }
 
-    public void checkAvatarContainerWidth(boolean animated) {
+    public void checkAvatarContainerWidth(boolean animated) { if (chatAvatarContainer == null) { for (int i = 0; i < getChildCount(); i++) { View child = getChildAt(i); if (child instanceof ChatAvatarContainer) { chatAvatarContainer = (ChatAvatarContainer) child; break; } if (child instanceof ViewGroup) { ViewGroup group = (ViewGroup) child; for (int j = 0; j < group.getChildCount(); j++) { if (group.getChildAt(j) instanceof ChatAvatarContainer) { chatAvatarContainer = (ChatAvatarContainer) group.getChildAt(j); break; } } if (chatAvatarContainer != null) { break; } } } }
         if (chatAvatarContainer == null) {
             return;
         }
@@ -2489,14 +2489,14 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         final int menuWidthA = hasForcedMenuWidth ? forcedMenuWidth : (int) animatorMenuItemsWidth.getFactor();
         final int menuWidth = hasForcedMenuMinWidth ? Math.max((int) (forcedMenuMinWidth * (1f - searchFactor)), menuWidthA) : menuWidthA;
 
-        final boolean hasBackButton = backButtonImageView != null && backButtonImageView.getVisibility() == View.VISIBLE;
+        final boolean hasBackButton = backButtonImageView != null && backButtonImageView.getVisibility() == View.VISIBLE; if (chatAvatarContainer == null) { for (int i = 0; i < getChildCount(); i++) { View child = getChildAt(i); if (child instanceof ChatAvatarContainer) { chatAvatarContainer = (ChatAvatarContainer) child; break; } if (child instanceof ViewGroup) { ViewGroup group = (ViewGroup) child; for (int j = 0; j < group.getChildCount(); j++) { if (group.getChildAt(j) instanceof ChatAvatarContainer) { chatAvatarContainer = (ChatAvatarContainer) group.getChildAt(j); break; } } if (chatAvatarContainer != null) { break; } } } }
 
         final int t = getHeight() - extraHeight - (getCurrentActionBarHeight() + s) / 2 - p; final int backUnread = chatAvatarContainer != null && hasBackButton ? MessagesStorage.getInstance(UserConfig.selectedAccount).getMainUnreadCount() : 0; final String backUnreadText = backUnread > 999 ? "999+" : String.valueOf(backUnread); final Paint backUnreadPaint = new Paint(Paint.ANTI_ALIAS_FLAG); backUnreadPaint.setTextSize(dp(15)); backUnreadPaint.setTypeface(AndroidUtilities.bold()); final int backCapsuleWidth = backUnread > 0 ? Math.min(dp(104), Math.max(s + p * 2, dp(52) + (int) Math.ceil(backUnreadPaint.measureText(backUnreadText)) + p * 2)) : s + p * 2;
         final int b = t + s + p * 2;
 
         if (glassDrawable != null && !glassOnlyBack && drawGlassTitle) {
             if (centerTitleAndGlass && titleTextView[0] != null && titleTextView[0].getVisibility() == View.VISIBLE) {
-                int titleWidth = (int) Math.ceil(titleTextView[0].getTextWidth()) + p * 2 + dp(48);
+                int titleWidth = Math.min((int) Math.ceil(titleTextView[0].getTextWidth()) + p * 2 + dp(48), Math.max(dp(72), getWidth() - (Math.max(menuWidth, s) + p * 2 + dp(8)) * 2));
                 int titleLeft = (getWidth() - titleWidth) / 2 + Math.round(titleTextView[0].getTranslationX());
                 glassDrawable.setBounds(titleLeft, t, titleLeft + titleWidth, b);
                 if (!doNotDrawCenterGlass) {
