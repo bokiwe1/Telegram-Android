@@ -957,7 +957,7 @@ public class EditTextEmoji extends FrameLayout implements NotificationCenter.Not
         return false;
     }
 
-    public boolean glassDesignForEmojiView;
+    public boolean glassDesignForEmojiView = true; // KiwGram: panel emoji/keyboard kaca, konten chat terlihat di belakang
 
     protected void createEmojiView() {
         if (emojiView != null && emojiView.currentAccount != UserConfig.selectedAccount) {
