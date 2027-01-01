@@ -1770,7 +1770,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
             width = Math.max(width, subtitleTextView.getExactWidthIncludeDrawables());
         }
         if (hasVisibleAvatar()) {
-            width += dp(52 + 18);
+            width += dp(52 + 18 + 19); // KiwGram: avatar lingkaran terpisah di kanan kapsul nama
         } else {
             width += dp(34);
         }
