@@ -15,7 +15,7 @@ import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
-import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.LiteMode;import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.ActionBar.ActionBar;
@@ -67,7 +67,7 @@ public class LiquidGlassSettingsActivity extends BaseFragment {
                             .putInt(MainTabsActivity.PREF_TAB_BAR_BLUR_INTENSITY, value).apply();
                     preview.setBlur(value); GlassEngine.getCurrentGlassSettings(); if (getParentActivity() != null) { getParentActivity().getWindow().getDecorView().invalidate(); } // GlassGram update(): redraw glass live while sliding
                 }));
-        content.addView(header(context, "Tab Bar")); TextCell searchToggle = new TextCell(context); searchToggle.heightDp = 56;
+        content.addView(header(context, "Tab Bar")); TextCell searchToggle = new TextCell(context, 20, false, true, null); // needCheck=true: Switch dibuat, sebelumnya null -> crash setChecked searchToggle.heightDp = 56;
         searchToggle.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
         searchToggle.setTextAndCheck("Search Button (bottom-right circle)", MainTabsActivity.isTabBarSearchCircleShown(), false);
         searchToggle.setOnClickListener(v -> {
@@ -77,7 +77,7 @@ public class LiquidGlassSettingsActivity extends BaseFragment {
             searchToggle.setChecked(shown); preview.setSearchShown(shown);
         });
         content.addView(searchToggle, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(56)));
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(56))); TextCell glassToggle = new TextCell(context, 20, false, true, null); glassToggle.heightDp = 56; glassToggle.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite)); glassToggle.setTextAndCheck("Liquid Glass", LiteMode.isEnabled(LiteMode.FLAG_LIQUID_GLASS), false); glassToggle.setOnClickListener(v -> { boolean on = !LiteMode.isEnabled(LiteMode.FLAG_LIQUID_GLASS); LiteMode.toggleFlag(LiteMode.FLAG_LIQUID_GLASS, on); if (on) { LiteMode.toggleFlag(LiteMode.FLAG_CHAT_BLUR, true); } glassToggle.setChecked(on); GlassEngine.getCurrentGlassSettings(); if (getParentActivity() != null) { getParentActivity().getWindow().getDecorView().invalidate(); } }); content.addView(glassToggle, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(56)));
         content.addView(info(context, "One blur for every glass surface: bottom tab capsule, header droplets, search, chat input and glass menus. 50% is the stock radius. Turn the search circle off to widen the capsule."));
 
         content.addView(header(context, "Chat"));
